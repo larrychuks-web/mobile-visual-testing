@@ -1,0 +1,81 @@
+name: Android screenshot tests
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'settings.gradle'
+      - 'settings.gradle.kts'
+      - 'build.gradle'
+      - 'build.gradle.kts'
+      - '**/*.gradle'
+      - '**/*.gradle.kts'
+  push:
+    branches: [main, master]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'settings.gradle'
+      - 'settings.gradle.kts'
+      - 'build.gradle'
+      - 'build.gradle.kts'
+      - '**/*.gradle'
+      - '**/*.gradle.kts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshot-tests:
+    name: Verify Android screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Require the Android Gradle wrapper
+        run: |
+          if [ ! -x ./gradlew ]; then
+            echo "::error::Android screenshot tests require an executable root Gradle wrapper (./gradlew)."
+            exit 1
+          fi
+          if [ ! -f settings.gradle ] && [ ! -f settings.gradle.kts ]; then
+            echo "::error::Android screenshot tests require a root Gradle settings file."
+            exit 1
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle and dependency cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify screenshots and build debug/release APKs
+        run: |
+          ./gradlew --no-daemon clean \
+            :app:testDebugUnitTest \
+            :app:verifyPaparazziDebug \
+            :app:assembleDebug \
+            :app:assembleRelease
+
+      - name: Upload test reports and screenshot failure images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshot-test-results
+          path: |
+            app/build/reports/**
+            app/build/paparazzi/**
+          if-no-files-found: ignore
+          retention-days: 14

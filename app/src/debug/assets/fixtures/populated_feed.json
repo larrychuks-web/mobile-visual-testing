@@ -1,0 +1,60 @@
+{
+  "state": "content",
+  "breaking": {
+    "headline": "Bundestag beschließt neues Klimaschutzpaket",
+    "publishedAt": "08:37"
+  },
+  "tickerItems": [
+    {
+      "headline": "Bund und Länder einigen sich auf einen gemeinsamen Fahrplan.",
+      "publishedAt": "08:42"
+    },
+    {
+      "headline": "Die Pressekonferenz beginnt in wenigen Minuten.",
+      "publishedAt": "08:35"
+    }
+  ],
+  "articles": [
+    {
+      "id": "article-berlin-001",
+      "category": "Deutschland",
+      "headline": "Berlin plant den Ausbau des öffentlichen Nahverkehrs",
+      "summary": "Ein neuer Entwurf sieht zusätzliche Verbindungen und kürzere Taktzeiten vor.",
+      "publishedAt": "Heute, 08:15",
+      "imageStyle": "city"
+    },
+    {
+      "id": "article-europe-002",
+      "category": "Europa",
+      "headline": "EU-Staaten beraten über gemeinsame Energieziele",
+      "summary": "Die Gespräche sollen noch in dieser Woche fortgesetzt werden.",
+      "publishedAt": "Heute, 07:54"
+    },
+    {
+      "id": "video-weather-003",
+      "category": "Wetter",
+      "headline": "So entwickelt sich das Wetter am Wochenende",
+      "summary": "Die Vorhersage im Überblick.",
+      "publishedAt": "Heute, 07:31",
+      "imageStyle": "studio",
+      "kind": "video",
+      "duration": "02:18"
+    },
+    {
+      "id": "ad-synthetic-001",
+      "category": "Anzeige",
+      "headline": "Mehr Zeit für das, was wirklich zählt",
+      "summary": "Ein klarer Überblick über nachhaltige Mobilität im Alltag.",
+      "publishedAt": "Anzeige",
+      "kind": "ad"
+    },
+    {
+      "id": "premium-economy-004",
+      "category": "Wirtschaft",
+      "headline": "Warum sich Europas Energiemarkt neu aufstellen muss",
+      "summary": "Hintergründe, Zahlen und die Perspektiven der wichtigsten Akteure.",
+      "publishedAt": "Heute, 06:40",
+      "kind": "premium"
+    }
+  ]
+}

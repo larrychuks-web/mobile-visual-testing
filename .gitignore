@@ -1,0 +1,19 @@
+
+# Playwright
+node_modules/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.DS_Store
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+.vscode
+.vscode/mcp.json
+.mcp.json
+.env
+.browserstack.json
+capabilities.json
