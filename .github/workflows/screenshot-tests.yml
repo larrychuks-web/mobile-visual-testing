@@ -76,7 +76,7 @@ jobs:
 
       - name: Generate Allure HTML report
         if: always()
-        run: ./gradlew --no-daemon :app:allureReport
+        run: ./gradlew --no-daemon :app:allureReport --clean
 
       - name: Upload test reports and screenshot failure images
         if: always()
