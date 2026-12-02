@@ -1,0 +1,58 @@
+name: Intentional visual regression
+
+on:
+  push:
+    branches: [visual_regression]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-regression:
+    name: Verify the intentionally broken visual_regression branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the regression branch
+        uses: actions/checkout@v4
+        with:
+          ref: visual_regression
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle and dependency cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run static checks and compile the app
+        run: ./gradlew --no-daemon :app:lintDebug :app:assembleDebug
+
+      - name: Run screenshot tests (failure is expected on this branch)
+        run: |
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:verifyPaparazziDebug
+
+      - name: Generate Allure HTML report
+        if: always()
+        run: ./gradlew --no-daemon :app:allureReport
+
+      - name: Upload visual regression diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regression-feature-branch
+          path: |
+            app/build/allure-results/**
+            app/build/reports/**
+            app/build/paparazzi/**
+            docs/visual-regression-feature-branch/**
+          if-no-files-found: ignore
+          retention-days: 30

@@ -9,16 +9,19 @@ composables and compares them with reference images stored in the repository.
 - **Implemented:** Compose feed, debug-only fixture repository, and 16 Paparazzi
   screenshot scenarios with goldens in `app/src/test/snapshots/`; strict
   rejection of unknown fixture states.
-- **Verified locally:** 17 unit tests (16 Paparazzi scenarios and 1 fixture
-  validation test), 0 failures, lint, and debug/release APK builds. The release
-  APK excludes debug fixture assets.
+- **Verified locally:** 17 JVM tests (16 Paparazzi scenarios and 1 fixture
+  validation test), the Java Android instrumentation smoke test, Paparazzi
+  golden verification, Allure HTML report generation, lint, and debug/release
+  APK builds. The release APK excludes debug fixture assets.
 - **Manual device check:** An Appium smoke check on a physical Pixel 6a running
   Android 17 verified the fixture feed and safe-area bounds. This is not a
-  device-cloud or CI test. Screenshot: `docs/device-smoke/pixel6a-android17.png`.
+  device-cloud test. Screenshot: `docs/device-smoke/pixel6a-android17.png`.
 - **Regression demonstration:** A temporary banner-padding change failed 5 of
   16 screenshot scenarios; reverting it restored a passing baseline. Expected,
   actual, and diff evidence is in `docs/visual-regression/`.
-- **Not complete:** iOS and device-cloud automation.
+- **Not yet remotely verified:** GitHub Actions workflows and device-cloud
+  automation. iOS remains strategy-only because this workspace has no
+  CoreSimulator.
 
 ## Run and verify
 
@@ -43,14 +46,29 @@ JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:recordPapar
 ```
 
 Paparazzi failure images and diffs are written under `app/build/paparazzi/`.
+The Java UI smoke test runs on a connected device or emulator:
+
+```sh
+JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:connectedDebugAndroidTest
+```
+
+Generate the Allure HTML report after running the JVM tests:
+
+```sh
+JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:allureReport
+```
+
+The report is written to `app/build/reports/allure-report/allureReport/`.
 
 ## CI and limitations
 
 The screenshot workflow runs unit tests, Paparazzi verification, and debug and
-release builds; the quality workflow runs lint and both builds. Both use Java 21,
-are scoped to Android/Gradle changes, and upload reports when available. YAML
-parsing passed locally; **the hosted GitHub Actions workflows have not been
-run**, so no hosted CI pass is claimed.
+release builds, generates Allure HTML, and uploads reports and visual diffs. The
+quality workflow runs lint and both builds. A separate emulator workflow runs
+the Java instrumentation smoke test, and the `visual_regression` workflow
+captures the expected failing diff from its deliberately broken branch. These
+workflows use Java 21 and do not write commits, push changes, or approve pull
+requests. **Hosted GitHub Actions runs have not yet been verified.**
 
 WireMock Standalone 3.13.2 is healthy at `127.0.0.1:8080`, but has no mappings
 configured. Paparazzi snapshots use local fixtures and do not depend on

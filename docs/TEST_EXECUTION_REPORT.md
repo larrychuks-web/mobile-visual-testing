@@ -10,11 +10,12 @@ Command:
 
 ```sh
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon clean \
-  :app:testDebugUnitTest :app:verifyPaparazziDebug \
-  :app:assembleDebug :app:assembleRelease :app:lintDebug
+  :app:testDebugUnitTest :app:verifyPaparazziDebug :app:lintDebug \
+  :app:assembleDebug :app:assembleRelease \
+  :app:connectedDebugAndroidTest :app:allureReport
 ```
 
-**Result:** succeeded. There were 17 total unit tests with 0 failures: 16 Paparazzi screenshot tests and 1 fixture-validation unit test. Paparazzi verification, debug/release assembly, and Android debug lint completed successfully.
+**Result:** succeeded locally. There were 17 JVM tests with 0 failures: 16 Paparazzi screenshot tests and 1 fixture-validation unit test. The Java Android instrumentation smoke test, Paparazzi verification, debug/release assembly, Android debug lint, and Allure HTML report generation completed successfully.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -29,14 +30,18 @@ JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon clean \
 | Android debug lint | Succeeded with 9 non-blocking warnings | `:app:lintDebug`; target API, newer dependencies, app icon, and backup-rule warnings |
 | Release fixture exclusion | Verified | APK inspection found no `assets/fixtures` entries |
 | Golden PNGs | Present | `app/src/test/snapshots/images/` |
+| Java Android instrumentation smoke | Passed | `:app:connectedDebugAndroidTest` on Pixel 6a / Android 17 |
+| Allure HTML report | Generated | `app/build/reports/allure-report/allureReport/index.html` |
 
 ## Android test coverage
 
 The 16 screenshot scenarios cover breaking banner light/dark; article teaser with/without image; video teaser; premium teaser light/dark; long German breaking headline; live ticker; offline, error, populated, loading, and empty feed; synthetic advertisement; and a large-font long German breaking headline. The additional unit test verifies that an unsupported fixture state fails fast rather than being treated as content.
 
-## Physical device observation (manual)
+## Java instrumentation and physical device observation
 
-A Pixel 6a running Android 17 was exercised through Appium. The populated fixture feed launched. Accessibility bounds and a screenshot confirmed the safe-area inset. This is manual device evidence only: no committed Appium Java suite or automated pass count is claimed.
+A Java test in `app/src/androidTest/java/com/example/newsvisuallab/NewsFeedSmokeTest.java` launched `MainActivity` and verified the masthead, breaking-news label, and fixture headline using UI Automator. `:app:connectedDebugAndroidTest` passed on a connected Pixel 6a running Android 17. The Allure HTML report covers the JVM/JUnit 4 results; instrumentation XML results remain separately available in Gradle's Android test reports.
+
+The same physical-device feed launch was also manually inspected through Appium. Accessibility bounds and a screenshot confirmed the safe-area inset. This manual observation is supplemental evidence, not a separate automated test.
 
 Screenshot evidence: `docs/device-smoke/pixel6a-android17.png` (manual device capture).
 
@@ -62,8 +67,10 @@ These are illustrative regression artifacts, **not an approved or updated golden
 
 ## CI and cloud
 
-- `.github/workflows/screenshot-tests.yml` exists and its YAML parsed previously.
-- No remote GitHub Actions run has been verified.
+- `.github/workflows/screenshot-tests.yml` runs screenshot checks and uploads Allure HTML and visual diagnostics.
+- `.github/workflows/android-instrumented-smoke.yml` runs the Java test on a hosted Android emulator.
+- `.github/workflows/visual-regression.yml` checks the deliberately broken branch and uploads the expected-failure diagnostics.
+- No remote GitHub Actions run has been verified; local YAML parsing and GitHub-hosted outcomes must not be conflated.
 - No BrowserStack/cloud-device run is claimed.
 
 ## WireMock

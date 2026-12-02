@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("app.cash.paparazzi")
+    id("io.qameta.allure")
 }
 
 android {
@@ -42,4 +43,21 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("app.cash.paparazzi:paparazzi:2.0.0-alpha05.1")
+
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")
+}
+
+allure {
+    version.set("2.42.1")
+    adapter {
+        allureJavaVersion.set("2.35.5")
+        frameworks {
+            junit4 {
+                enabled.set(true)
+            }
+        }
+        resultsDir.set(layout.buildDirectory.dir("allure-results"))
+    }
 }

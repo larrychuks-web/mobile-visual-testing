@@ -1,0 +1,75 @@
+name: Android instrumented smoke test
+
+on:
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '.github/workflows/**'
+      - 'gradlew'
+      - 'settings.gradle'
+      - 'settings.gradle.kts'
+      - 'build.gradle'
+      - 'build.gradle.kts'
+      - '**/*.gradle'
+      - '**/*.gradle.kts'
+  push:
+    branches: [main, master]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '.github/workflows/**'
+      - 'gradlew'
+      - 'settings.gradle'
+      - 'settings.gradle.kts'
+      - 'build.gradle'
+      - 'build.gradle.kts'
+      - '**/*.gradle'
+      - '**/*.gradle.kts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-instrumented-smoke:
+    name: Run Java smoke test on Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle and dependency cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Java UI smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+
+      - name: Upload instrumented test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-instrumented-smoke-results
+          path: |
+            app/build/reports/androidTests/**
+            app/build/outputs/androidTest-results/**
+          if-no-files-found: ignore
+          retention-days: 14

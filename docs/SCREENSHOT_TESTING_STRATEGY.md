@@ -12,6 +12,14 @@ Sixteen snapshots cover breaking banner (light/dark), image and non-image teaser
 
 The latest clean Gradle verification completed with 17 total unit tests and 0 failures: 16 Paparazzi screenshot scenarios plus 1 fixture-validation unit test. Paparazzi verification, debug/release assembly, and debug lint passed. See `TEST_EXECUTION_REPORT.md` for the exact command and limits.
 
+The Java instrumentation smoke test in `app/src/androidTest/java/` launches
+`MainActivity` and asserts that the masthead, breaking-news label, and fixture
+headline are visible. It passed on a physical Pixel 6a running Android 17.
+GitHub Actions runs it separately on an Android emulator. Allure captures the
+JVM test results as HTML; Android instrumentation XML reports are uploaded
+separately because the Allure adapter is configured for the JVM/JUnit 4 test
+task.
+
 ## iOS — proposed
 
 Use SwiftUI, XCTest, and Point-Free SnapshotTesting. Inject fixtures through the production repository/data-source seam; apply explicit device, locale, appearance, and Dynamic Type traits. No iOS project or XCTest target exists, and simulator execution is unavailable because the CoreSimulator binary is missing.
@@ -76,4 +84,9 @@ Android golden PNGs exist and `verifyPaparazziDebug` succeeded for the clean bas
 3. Appium device smoke: one manual Pixel 6a/Android 17 launch was inspected; no committed Appium Java suite.
 4. BrowserStack compatibility: proposed; no cloud run claimed.
 
-The Android GitHub Actions workflow exists and uploads reports/snapshot artifacts, but remote execution remains unverified. WireMock Standalone 3.13.2 is healthy locally at `127.0.0.1:8080` with zero mappings; no mappings were added and snapshot tests continue to use local fixtures.
+The Android GitHub Actions workflows upload Allure HTML, test reports, and
+snapshot failure artifacts. A separate `visual_regression` branch workflow
+captures the expected failing comparison. Remote execution remains unverified.
+WireMock Standalone 3.13.2 is healthy locally at `127.0.0.1:8080` with zero
+mappings; no mappings were added and snapshot tests continue to use local
+fixtures.

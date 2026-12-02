@@ -2,9 +2,12 @@ name: Android screenshot tests
 
 on:
   pull_request:
+    branches: [main, master]
     paths:
       - 'app/**'
       - 'gradle/**'
+      - '.github/workflows/**'
+      - 'docs/**'
       - 'gradlew'
       - 'settings.gradle'
       - 'settings.gradle.kts'
@@ -17,6 +20,8 @@ on:
     paths:
       - 'app/**'
       - 'gradle/**'
+      - '.github/workflows/**'
+      - 'docs/**'
       - 'gradlew'
       - 'settings.gradle'
       - 'settings.gradle.kts'
@@ -69,6 +74,10 @@ jobs:
             :app:assembleDebug \
             :app:assembleRelease
 
+      - name: Generate Allure HTML report
+        if: always()
+        run: ./gradlew --no-daemon :app:allureReport
+
       - name: Upload test reports and screenshot failure images
         if: always()
         uses: actions/upload-artifact@v4
@@ -76,6 +85,7 @@ jobs:
           name: android-screenshot-test-results
           path: |
             app/build/reports/**
+            app/build/allure-results/**
             app/build/paparazzi/**
           if-no-files-found: ignore
           retention-days: 14
