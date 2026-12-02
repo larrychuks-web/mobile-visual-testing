@@ -51,19 +51,33 @@ No iOS project or XCTest target exists. `xcrun simctl` could not be used because
 
 ## Controlled visual regression demonstration
 
-The regression demonstration is complete. `BreakingNewsBanner` vertical padding was temporarily changed from `14.dp` to `24.dp`, then the following command was run:
+The `visual_regression` branch was created from the passing main baseline.
+Before changing the UI, `:app:verifyPaparazziDebug --rerun-tasks` passed on the
+branch. `BreakingNewsBanner` vertical padding was then changed from `14.dp` to
+`24.dp`, and the following command was run:
 
 ```sh
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:verifyPaparazziDebug
 ```
 
-Paparazzi failed as expected: 5 of 16 snapshots differed (breaking banner light and dark, long headline, large-font long headline, and populated feed). The light banner reported a 3.282516% difference; the German locale rendered a comma in the captured percentage. Expected, actual, and delta images are in `docs/visual-regression/`:
+Paparazzi failed as expected: 5 of 16 screenshot scenarios differed (5 of 17
+JVM tests failed): breaking banner light and dark, long headline, large-font
+long headline, and populated feed. Expected, actual, and delta images for all
+five cases are in `docs/visual-regression-feature-branch/`. The light banner
+reported a 3.282516% difference; the German locale rendered a comma in the
+captured percentage. Earlier representative captures are also in
+`docs/visual-regression/`:
 
 - `expected-breaking-banner.png`
 - `actual-breaking-banner-padding-regression.png`
 - `diff-breaking-banner-padding-regression.png`
 
-These are illustrative regression artifacts, **not an approved or updated golden baseline**. The source change was reverted to `14.dp`; post-revert `:app:verifyPaparazziDebug` succeeded with all 16 screenshot scenarios passing.
+The regression was reverted to `14.dp`; rerunning
+`:app:verifyPaparazziDebug --rerun-tasks` passed all 16 screenshot scenarios.
+The change was then reintroduced and committed to `visual_regression`, which is
+left intentionally broken for review. The normal branch remains correct and
+its goldens were not updated. These captures are regression evidence, **not an
+approved or updated golden baseline**.
 
 ## CI and cloud
 

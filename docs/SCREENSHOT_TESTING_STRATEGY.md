@@ -67,7 +67,13 @@ The broader desired matrix includes breaking banners, live tickers, image/no-ima
 3. Require engineering and QA/design review for golden updates.
 4. Block unexpected mismatches.
 
-Android golden PNGs exist and `verifyPaparazziDebug` succeeded for the clean baseline. A controlled padding regression (14.dp to 24.dp) failed 5 of 16 screenshot scenarios; expected, actual, and delta captures are in `docs/visual-regression/`. They are illustrative, not approved baseline updates. The padding was reverted, and all 16 screenshot scenarios passed post-revert verification. CI workflow YAML parsed, but no remote workflow run has been verified.
+The `visual_regression` branch baseline passed `verifyPaparazziDebug`; changing
+banner padding from 14.dp to 24.dp then failed 5 of 16 screenshot scenarios.
+Expected, actual, and delta captures for each failure are in
+`docs/visual-regression-feature-branch/`. Reverting the change passed all 16
+scenarios; it was then reintroduced only on the dedicated branch. The normal
+branch remains correct and the goldens were not updated. CI workflow YAML
+parsed, but no remote workflow run has been verified.
 
 ## Flakiness controls
 
@@ -81,7 +87,7 @@ Android golden PNGs exist and `verifyPaparazziDebug` succeeded for the clean bas
 
 1. Android Paparazzi component/state snapshots: implemented and locally verified.
 2. iOS native snapshots: proposed.
-3. Appium device smoke: one manual Pixel 6a/Android 17 launch was inspected; no committed Appium Java suite.
+3. Java UI Automator smoke: committed test passed on a physical Pixel 6a/Android 17; an additional Appium launch was inspected manually.
 4. BrowserStack compatibility: proposed; no cloud run claimed.
 
 The Android GitHub Actions workflows upload Allure HTML, test reports, and
