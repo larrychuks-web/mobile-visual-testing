@@ -16,9 +16,11 @@ composables and compares them with reference images stored in the repository.
 - **Manual device check:** An Appium smoke check on a physical Pixel 6a running
   Android 17 verified the fixture feed and safe-area bounds. This is not a
   device-cloud test. Screenshot: `docs/device-smoke/pixel6a-android17.png`.
-- **Regression demonstration:** A temporary banner-padding change failed 5 of
-  16 screenshot scenarios; reverting it restored a passing baseline. Expected,
-  actual, and diff evidence is in `docs/visual-regression/`.
+- **Regression demonstration:** The `visual_regression` branch intentionally
+  keeps the banner-padding defect; 5 of 16 screenshot scenarios failed before
+  it was reverted and reintroduced there. Expected, actual, and diff evidence
+  is in `docs/visual-regression/` and on that branch under
+  `docs/visual-regression-feature-branch/`. The normal branch remains correct.
 - **Not yet remotely verified:** GitHub Actions workflows and device-cloud
   automation. iOS remains strategy-only because this workspace has no
   CoreSimulator.
