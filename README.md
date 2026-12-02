@@ -57,7 +57,7 @@ JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:connectedDe
 Generate the Allure HTML report after running the JVM tests:
 
 ```sh
-JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:allureReport
+JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew --no-daemon :app:allureReport --clean
 ```
 
 The report is written to `app/build/reports/allure-report/allureReport/`.

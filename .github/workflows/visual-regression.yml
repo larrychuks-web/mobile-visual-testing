@@ -42,7 +42,7 @@ jobs:
 
       - name: Generate Allure HTML report
         if: always()
-        run: ./gradlew --no-daemon :app:allureReport
+        run: ./gradlew --no-daemon :app:allureReport --clean
 
       - name: Upload visual regression diagnostics
         if: always()
