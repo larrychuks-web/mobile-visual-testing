@@ -16,8 +16,9 @@ The workflow is `.github/workflows/visual-regression.yml`. It first runs lint
 and assembles the app, then runs the screenshot suite without masking the
 expected failure. The Actions artifact `visual-regression-feature-branch`
 contains the Paparazzi expected/actual/diff captures, Gradle reports, and
-Allure results. The existing committed example captures in `docs/visual-regression/`
-show the same 14.dp-to-24.dp regression.
+Allure results. This directory also contains committed captures from the local
+regression run: expected, actual, and diff PNGs for the light and dark banners,
+long headline, large-font headline, and populated feed.
 
 Review the expected and actual images side by side, then inspect the diff image
 to identify the changed vertical banner bounds and the affected feed snapshots.
