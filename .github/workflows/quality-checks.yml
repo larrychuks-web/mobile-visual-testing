@@ -5,6 +5,7 @@ on:
     paths:
       - 'app/**'
       - 'gradle/**'
+      - '.github/workflows/**'
       - 'gradlew'
       - 'settings.gradle'
       - 'settings.gradle.kts'
@@ -17,6 +18,7 @@ on:
     paths:
       - 'app/**'
       - 'gradle/**'
+      - '.github/workflows/**'
       - 'gradlew'
       - 'settings.gradle'
       - 'settings.gradle.kts'
