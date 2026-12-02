@@ -72,8 +72,11 @@ banner padding from 14.dp to 24.dp then failed 5 of 16 screenshot scenarios.
 Expected, actual, and delta captures for each failure are in
 `docs/visual-regression-feature-branch/`. Reverting the change passed all 16
 scenarios; it was then reintroduced only on the dedicated branch. The normal
-branch remains correct and the goldens were not updated. CI workflow YAML
-parsed, but no remote workflow run has been verified.
+branch remains correct and the goldens were not updated. On commit `1b41736`,
+the hosted screenshot and quality workflows passed. The `visual_regression`
+workflow failed on the expected five screenshot mismatches and uploaded its
+diagnostic artifact. The hosted emulator smoke run was still in progress when
+this report was updated.
 
 ## Flakiness controls
 
@@ -91,8 +94,9 @@ parsed, but no remote workflow run has been verified.
 4. BrowserStack compatibility: proposed; no cloud run claimed.
 
 The Android GitHub Actions workflows upload Allure HTML, test reports, and
-snapshot failure artifacts. A separate `visual_regression` branch workflow
-captures the expected failing comparison. Remote execution remains unverified.
+snapshot failure artifacts. The hosted screenshot and quality jobs passed, and
+the `visual_regression` branch workflow captured the expected failing
+comparison. No BrowserStack/cloud-device run is claimed.
 WireMock Standalone 3.13.2 is healthy locally at `127.0.0.1:8080` with zero
 mappings; no mappings were added and snapshot tests continue to use local
 fixtures.

@@ -21,9 +21,12 @@ composables and compares them with reference images stored in the repository.
   it was reverted and reintroduced there. Expected, actual, and diff evidence
   is in `docs/visual-regression/` and on that branch under
   `docs/visual-regression-feature-branch/`. The normal branch remains correct.
-- **Not yet remotely verified:** GitHub Actions workflows and device-cloud
-  automation. iOS remains strategy-only because this workspace has no
-  CoreSimulator.
+- **Hosted Android CI:** On commit `1b41736`, the screenshot and quality
+  workflows passed. The `visual_regression` workflow failed as designed on five
+  screenshot mismatches and uploaded diagnostics. The hosted emulator smoke
+  workflow was still running when this status was recorded. iOS remains
+  strategy-only because this workspace has no CoreSimulator; no device-cloud
+  run is claimed.
 
 ## Run and verify
 
@@ -70,7 +73,12 @@ quality workflow runs lint and both builds. A separate emulator workflow runs
 the Java instrumentation smoke test, and the `visual_regression` workflow
 captures the expected failing diff from its deliberately broken branch. These
 workflows use Java 21 and do not write commits, push changes, or approve pull
-requests. **Hosted GitHub Actions runs have not yet been verified.**
+requests. Hosted screenshot and quality runs passed on `1b41736`; the
+`visual_regression` run failed as expected after five screenshot mismatches.
+The hosted emulator smoke run was still in progress at the time of this report.
+
+The separate legacy Playwright workflow currently fails at `npm ci` because
+the repository has no `package-lock.json`; it does not reach test execution.
 
 WireMock Standalone 3.13.2 is healthy at `127.0.0.1:8080`, but has no mappings
 configured. Paparazzi snapshots use local fixtures and do not depend on

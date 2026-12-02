@@ -81,10 +81,10 @@ approved or updated golden baseline**.
 
 ## CI and cloud
 
-- `.github/workflows/screenshot-tests.yml` runs screenshot checks and uploads Allure HTML and visual diagnostics.
-- `.github/workflows/android-instrumented-smoke.yml` runs the Java test on a hosted Android emulator.
-- `.github/workflows/visual-regression.yml` checks the deliberately broken branch and uploads the expected-failure diagnostics.
-- No remote GitHub Actions run has been verified; local YAML parsing and GitHub-hosted outcomes must not be conflated.
+- On `main` commit `1b41736`, the [screenshot workflow](https://github.com/larrychuks-web/mobile-visual-testing/actions/runs/46864513509) and [quality workflow](https://github.com/larrychuks-web/mobile-visual-testing/actions/runs/46864513489) passed, including Allure report generation and artifact upload.
+- The [hosted Android emulator smoke run](https://github.com/larrychuks-web/mobile-visual-testing/actions/runs/46864513532) was still in progress when this report was updated; local connected-device execution passed.
+- The [visual regression workflow](https://github.com/larrychuks-web/mobile-visual-testing/actions/runs/46864537268) on `visual_regression` failed as intended: five screenshot tests detected the padding regression, and the diagnostic artifact uploaded successfully.
+- The separate legacy Playwright workflow failed during `npm ci` because this repository has no `package-lock.json`; it did not reach test execution and was not changed as part of the Android work.
 - No BrowserStack/cloud-device run is claimed.
 
 ## WireMock
