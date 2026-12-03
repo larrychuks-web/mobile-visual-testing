@@ -18,3 +18,7 @@ local.properties
 .browserstack.json
 capabilities.json
 *.rtf
+.idea/
+master-engineering-prompt.md
+QA_Manager_Challenge_Screenshot_Testing.pdf
+review-prompt.md 
