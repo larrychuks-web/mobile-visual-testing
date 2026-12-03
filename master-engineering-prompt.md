@@ -611,7 +611,7 @@ The workflow should:
 1. Trigger on pull requests.
 2. Trigger on pushes to the primary branch.
 3. Check out the repository.
-4. Set up the required runtime and SDK.
+4. Set up the required dependencies.
 5. Restore or cache dependencies safely.
 6. Run static checks.
 7. Compile the sample app.
